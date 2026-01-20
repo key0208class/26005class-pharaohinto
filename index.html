@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神殿闖關入口網站 - v1.0.0</title>
+    <style>
+        /* 
+           =========================================
+           🎨 全域樣式與色系設定
+           可修改處：--primary-gold (金色), --bg-dark (背景色)
+           =========================================
+        */
+        :root {
+            --primary-gold: #D4AF37; /* 神祕金 */
+            --light-gold: #FFD700;
+            --bg-dark: #1a1a1a;     /* 深色岩石背景 */
+            --accent-rock: #3d3d3d; /* 岩石質感色 */
+            --text-white: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle, #2c2c2c 0%, #1a1a1a 100%);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* 
+           =========================================
+           📢 頂部提示訊息區塊 (教學引導語)
+           =========================================
+        */
+        .notification-banner {
+            width: 100%;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+            color: #000;
+            padding: 12px 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            letter-spacing: 1px;
+        }
+
+        /* 
+           =========================================
+           🏛️ 主標題區塊
+           =========================================
+        */
+        header {
+            margin: 40px 0 20px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            color: var(--primary-gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5), 3px 3px 5px #000;
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+        }
+
+        /* 
+           =========================================
+           🎴 遊戲入口卡片容器
+           =========================================
+        */
+        .portal-container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 40px;
+            padding: 40px;
+            max-width: 1200px;
+            width: 100%;
+            flex-wrap: wrap; /* 支援手機版自動換行 */
+        }
+
+        .portal-card {
+            background: var(--accent-rock);
+            border: 2px solid var(--primary-gold);
+            border-radius: 15px;
+            width: 450px; /* 【可自行修改】卡片寬度 */
+            overflow: hidden;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        /* 懸停特效：放大、光暈、邊框閃爍 */
+        .portal-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.3);
+            border-color: var(--light-gold);
+        }
+
+        /* 
+           =========================================
+           🖼️ 圖片區塊樣式
+           =========================================
+        */
+        .image-box {
+            width: 100%;
+            height: 250px; /* 【可自行修改】圖片高度 */
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .portal-card:hover .image-box img {
+            transform: scale(1.1);
+        }
+
+        /* 圖片上方金色覆蓋層 */
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .portal-card:hover .image-overlay {
+            left: 100%;
+        }
+
+        /* 
+           =========================================
+           📝 內容說明區塊
+           =========================================
+        */
+        .content-box {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(180deg, #3d3d3d 0%, #252525 100%);
+        }
+
+        .content-box h2 {
+            color: var(--primary-gold);
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+            border-bottom: 1px solid var(--primary-gold);
+            padding-bottom: 10px;
+        }
+
+        .content-box p {
+            line-height: 1.6;
+            color: #ccc;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* 按鈕樣式 */
+        .enter-btn {
+            margin-top: auto;
+            background: transparent;
+            border: 1px solid var(--primary-gold);
+            color: var(--primary-gold);
+            padding: 10px 20px;
+            text-align: center;
+            font-weight: bold;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .portal-card:hover .enter-btn {
+            background: var(--primary-gold);
+            color: #000;
+        }
+
+        /* 
+           =========================================
+           📱 響應式調整 (手機版)
+           =========================================
+        */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .portal-card { width: 100%; }
+            .portal-container { padding: 20px; gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 📢 教學引導語區塊 -->
+    <div class="notification-banner">
+        📜 各位勇者，請選擇你的試煉途徑：精進「數學運算」或 展開「團隊冒險」！
+    </div>
+
+    <!-- 🏛️ 主標題 -->
+    <header>
+        <h1>神殿闖關入口</h1>
+        <p>— 探索古埃及智慧的終極試煉 —</p>
+    </header>
+
+    <!-- 🎴 雙入口卡片區塊 -->
+    <div class="portal-container">
+        
+        <!-- 卡片一：對戰版 -->
+        <a href="https://key0208class.github.io/26005class-pharaohcode/" class="portal-card" target="_blank">
+            <div class="image-box">
+                <div class="image-overlay"></div>
+                <img src="https://class.kh.edu.tw/sites/30033/upload_file/6/%E7%A5%9E%E6%AE%BF%E8%A9%A6%E7%85%89(%E5%B0%8D%E6%88%B0%E7%89%88).png" alt="神殿試煉(對戰版)">
+            </div>
+            <div class="content-box">
+                <h2>⚔️ 神殿試煉 (對戰版)</h2>
+                <p>這是一個結合了古埃及神話、數學運算與策略道具對戰的教育遊戲。在塵封千年的帝王谷中，精通數字奧秘、並懂得運用古老神器力量的勇者，才能破解金字塔封印，奪取榮耀。</p>
+                <div class="enter-btn">進入試煉之地</div>
+            </div>
+        </a>
+
+        <!-- 卡片二：RPG版 -->
+        <a href="https://key0208class.github.io/26005class-pharaohRPGv4/" class="portal-card" target="_blank">
+            <div class="image-box">
+                <div class="image-overlay"></div>
+                <img src="https://class.kh.edu.tw/sites/30033/upload_file/6/%E7%A5%9E%E6%AE%BF%E8%A9%A6%E7%85%89(RPG%E7%89%88).png" alt="神殿試煉(RPG版)">
+            </div>
+            <div class="content-box">
+                <h2>📜 神殿試煉 (RPG版)</h2>
+                <p>傳說中，古老的神殿每隔百年才會開啟一次。這裡埋藏著諸神的智慧與無盡的寶藏，但也充滿了未知的試煉。沿途會有許多的魔物，只有跟隊友合作才能取得最後的寶藏。</p>
+                <div class="enter-btn">開啟冒險旅程</div>
+            </div>
+        </a>
+
+    </div>
+
+    <script>
+        // 檢查版本資訊
+        console.log("神殿闖關入口網站 v1.0.0 已啟動");
+        console.log("視覺風格：史詩壯闊感 / 配色：神祕金與岩石黑");
+    </script>
+</body>
+</html>
